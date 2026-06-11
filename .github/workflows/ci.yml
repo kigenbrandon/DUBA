@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [ "${{ matrix.os }}" = "ubuntu-latest" ]; then sudo apt update && sudo apt install -y cmake ninja-build build-essential; fi
+          if [ "${{ matrix.os }}" = "macos-latest" ]; then brew update && brew install cmake ninja; fi
+      - name: Configure
+        run: cmake -S . -B build -G Ninja
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Run sample
+        run: |
+          if [ -f build/duba_core ]; then ./build/duba_core; fi
+          if [ -f build/Release/duba_core.exe ]; then build/Release/duba_core.exe; fi

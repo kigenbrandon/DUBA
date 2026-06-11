@@ -1,0 +1,23 @@
+# Build artifacts
+/build/
+/out/
+*.obj
+*.o
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio
+.vs/
+
+# CMake
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+
+# Third party
+/thirdparty/
+
+# OS files
+Thumbs.db
+.DS_Store
